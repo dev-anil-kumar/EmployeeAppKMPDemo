@@ -1,0 +1,83 @@
+import kotlin.Boolean;
+
+CREATE TABLE employees (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    normalized_phone TEXT NOT NULL,
+    address TEXT NOT NULL,
+    gender TEXT NOT NULL,
+    department TEXT NOT NULL,
+    skills TEXT NOT NULL,
+    employment_type TEXT NOT NULL,
+    is_active INTEGER AS Boolean NOT NULL,
+    joining_date_epoch_millis INTEGER NOT NULL,
+    salary REAL NOT NULL,
+    profile_image_path TEXT,
+    resume_path TEXT,
+    resume_name TEXT,
+    resume_size_bytes INTEGER,
+    resume_mime_type TEXT,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+
+CREATE UNIQUE INDEX idx_employees_email ON employees(email);
+CREATE UNIQUE INDEX idx_employees_phone ON employees(normalized_phone);
+CREATE INDEX idx_employees_department ON employees(department);
+
+selectAll:
+SELECT * FROM employees ORDER BY full_name COLLATE NOCASE ASC;
+
+selectById:
+SELECT * FROM employees WHERE id = :id;
+
+count:
+SELECT COUNT(*) FROM employees;
+
+insert:
+INSERT INTO employees(
+    full_name, email, phone, normalized_phone, address,
+    gender, department, skills, employment_type, is_active,
+    joining_date_epoch_millis, salary,
+    profile_image_path, resume_path, resume_name, resume_size_bytes, resume_mime_type,
+    created_at, updated_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+upsert:
+INSERT OR REPLACE INTO employees(
+    id, full_name, email, phone, normalized_phone, address,
+    gender, department, skills, employment_type, is_active,
+    joining_date_epoch_millis, salary,
+    profile_image_path, resume_path, resume_name, resume_size_bytes, resume_mime_type,
+    created_at, updated_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+update:
+UPDATE employees SET
+    full_name = ?,
+    email = ?,
+    phone = ?,
+    normalized_phone = ?,
+    address = ?,
+    gender = ?,
+    department = ?,
+    skills = ?,
+    employment_type = ?,
+    is_active = ?,
+    joining_date_epoch_millis = ?,
+    salary = ?,
+    profile_image_path = ?,
+    resume_path = ?,
+    resume_name = ?,
+    resume_size_bytes = ?,
+    resume_mime_type = ?,
+    updated_at = ?
+WHERE id = :id;
+
+deleteById:
+DELETE FROM employees WHERE id = :id;
+
+lastInsertRowId:
+SELECT last_insert_rowid();

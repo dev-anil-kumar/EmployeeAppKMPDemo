@@ -1,0 +1,11 @@
+## Xcode user data
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+
+## Pods (not used by this minimal app, but ignored if added later)
+Pods/
+
+## Build outputs
+build/
